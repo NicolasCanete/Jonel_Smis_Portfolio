@@ -150,3 +150,19 @@ h1 {
     font-size: 2rem;
   }
 }
+.gallery {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr); /* 👈 2 columnas fijas */
+  gap: 20px;
+
+  justify-content: center;
+  max-width: 600px; /* 👈 controla el ancho total */
+  margin: 0 auto;   /* 👈 centra el bloque */
+}
+@media (max-width: 600px) {
+  .gallery {
+    grid-template-columns: 1fr; /* en celular: 1 columna */
+    max-width: 90%;
+  }
+}
