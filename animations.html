@@ -1,132 +1,81 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Animation</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animations</title>
+<link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <header class="hero">
-    <h1>Animation</h1>
-    <p><a href="index.html" class="back-link">← Volver</a></p>
-  </header>
+<header class="hero">
+  <h1>Animations</h1>
+  <a href="index.html" class="back-link">← Volver</a>
+</header>
 
-  <section class="page-section">
-    <div class="gallery">
+<section class="page-section">
 
-      <video autoplay loop muted playsinline>
-        <source src="video/anim1.mp4" type="video/mp4">
-      </video>
+<div class="gallery gallery-square">
 
-      <video autoplay loop muted playsinline>
-        <source src="video/anim2.mp4" type="video/mp4">
-      </video>
+  <video onclick="openVideo(0)" autoplay loop muted playsinline>
+    <source src="video/anim1.mp4" type="video/mp4">
+  </video>
 
-      <video autoplay loop muted playsinline>
-        <source src="video/anim3.mp4" type="video/mp4">
-      </video>
-      <video autoplay loop muted playsinline>
-  <source src="video/anim4.mp4" type="video/mp4">
-</video>
+  <video onclick="openVideo(1)" autoplay loop muted playsinline>
+    <source src="video/anim2.mp4" type="video/mp4">
+  </video>
 
-<video autoplay loop muted playsinline>
-  <source src="video/anim5.mp4" type="video/mp4">
-</video>
+  <video onclick="openVideo(2)" autoplay loop muted playsinline>
+    <source src="video/anim3.mp4" type="video/mp4">
+  </video>
 
-<video autoplay loop muted playsinline>
-  <source src="video/anim6.mp4" type="video/mp4">
-</video>
+</div>
 
-    </div>
-  </section>
+</section>
 
-  <div id="lightbox" class="lightbox">
-    <span class="close" id="closeBtn">&times;</span>
-    <button class="nav prev" id="prevBtn">&#10094;</button>
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox">
+  <span class="close" onclick="closeLightbox()">&times;</span>
 
-    <video class="lightbox-video" id="lightbox-video" controls>
-      <source id="lightbox-source" src="" type="video/mp4">
-      Tu navegador no soporta video.
-    </video>
+  <video id="lightboxVideo" class="lightbox-video" controls autoplay loop></video>
 
-    <button class="nav next" id="nextBtn">&#10095;</button>
-  </div>
+  <button class="nav prev" onclick="prev()">❮</button>
+  <button class="nav next" onclick="next()">❯</button>
+</div>
 
-  <script>
-    const videos = document.querySelectorAll(".gallery video");
-    const lightbox = document.getElementById("lightbox");
-    const lightboxVideo = document.getElementById("lightbox-video");
-    const lightboxSource = document.getElementById("lightbox-source");
-    const closeBtn = document.getElementById("closeBtn");
-    const prevBtn = document.getElementById("prevBtn");
-    const nextBtn = document.getElementById("nextBtn");
+<script>
+const videos = [
+  "video/anim1.mp4",
+  "video/anim2.mp4",
+  "video/anim3.mp4"
+];
 
-    let currentIndex = 0;
+let current = 0;
 
-    function openLightbox(index) {
-      currentIndex = index;
-      const source = videos[currentIndex].querySelector("source");
-      lightboxSource.src = source.src;
-      lightbox.style.display = "block";
-      lightboxVideo.load();
-      lightboxVideo.play();
-    }
+function openVideo(index) {
+  current = index;
+  const lightbox = document.getElementById("lightbox");
+  const video = document.getElementById("lightboxVideo");
 
-    function closeLightbox() {
-      lightbox.style.display = "none";
-      lightboxVideo.pause();
-      lightboxSource.src = "";
-      lightboxVideo.load();
-    }
+  video.src = videos[index];
+  lightbox.style.display = "block";
+}
 
-    function showNext() {
-      currentIndex = (currentIndex + 1) % videos.length;
-      const source = videos[currentIndex].querySelector("source");
-      lightboxSource.src = source.src;
-      lightboxVideo.load();
-      lightboxVideo.play();
-    }
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
 
-    function showPrev() {
-      currentIndex = (currentIndex - 1 + videos.length) % videos.length;
-      const source = videos[currentIndex].querySelector("source");
-      lightboxSource.src = source.src;
-      lightboxVideo.load();
-      lightboxVideo.play();
-    }
+function next() {
+  current = (current + 1) % videos.length;
+  openVideo(current);
+}
 
-    videos.forEach((video, index) => {
-      video.addEventListener("click", () => openLightbox(index));
-    });
-
-    closeBtn.addEventListener("click", closeLightbox);
-
-    nextBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      showNext();
-    });
-
-    prevBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      showPrev();
-    });
-
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) {
-        closeLightbox();
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (lightbox.style.display === "block") {
-        if (e.key === "ArrowRight") showNext();
-        if (e.key === "ArrowLeft") showPrev();
-        if (e.key === "Escape") closeLightbox();
-      }
-    });
-  </script>
+function prev() {
+  current = (current - 1 + videos.length) % videos.length;
+  openVideo(current);
+}
+</script>
 
 </body>
 </html>
