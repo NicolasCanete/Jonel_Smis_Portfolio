@@ -111,8 +111,7 @@ h2 {
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  padding: 40px;
+  gap: 16px;
 }
 
 .gallery img {
@@ -253,4 +252,10 @@ h2 {
   object-fit: cover;
   border-radius: 12px;
   cursor: pointer;
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;   /* 👈 clave */
+  object-fit: cover;
+  border-radius: 12px;
 }
